@@ -2,6 +2,11 @@
 
 All notable changes to Quiet Pages are documented here.
 
+## 3.0.2 - 2026-12-11
+
+- Updated Astro to 7.5.0 and other dependencies.
+- Raised the minimum Node.js version to 22.23.4.
+
 ## 3.0.1 - 2026-10-21
 
 - The article byline shows the author on one row and the date, reading time, and Share button on a second row.

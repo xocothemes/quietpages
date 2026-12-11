@@ -44,7 +44,7 @@ Quiet Pages is a free Astro theme for independent magazines, personal journals, 
 
 ## Requirements
 
-- Node.js `22.12.0` or newer
+- Node.js `22.23.4` or newer
 - npm
 
 ## Getting Started
