@@ -15,6 +15,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import {
   authorUrl,
   categoryUrl,
+  coverTransition,
   formatDate,
   getAdjacentPosts,
   getAuthor,
@@ -149,7 +150,7 @@ const schema = withBreadcrumbs(
     </header>
 
     <figure class="shell max-w-[calc(66rem+2*var(--gutter))]">
-      <div class="media shadow-[var(--shadow-card)]">
+      <div class="media shadow-[var(--shadow-card)]" style={coverTransition(post)}>
         <Image
           src={post.thumbnail}
           alt={post.thumbnailAlt}

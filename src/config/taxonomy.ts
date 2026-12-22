@@ -46,6 +46,3 @@ export const tags = [
   { slug: "web", name: "Web" },
   { slug: "books", name: "Books" },
 ] as const satisfies readonly Term[];
-
-export type CategorySlug = (typeof categories)[number]["slug"];
-export type TagSlug = (typeof tags)[number]["slug"];

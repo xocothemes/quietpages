@@ -1,8 +1,8 @@
 {
   "name": "quietpages-astro-theme",
-  "description": "A free Astro magazine theme for essays, field notes, and long-form writing, with an aurora hero, a filterable archive, a search palette, and light and dark modes.",
+  "description": "A free Astro magazine theme for essays, field notes, and long-form writing, with a photo hero, a filterable archive, a search palette, and light and dark modes.",
   "type": "module",
-  "version": "3.0.2",
+  "version": "3.1.0",
   "author": "Andrei Alba",
   "license": "MIT",
   "private": true,

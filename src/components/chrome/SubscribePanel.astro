@@ -1,48 +1,95 @@
 ---
+import { Image } from "astro:assets";
+import mistPhoto from "@/assets/hero-mist.jpg";
 import { subscribeConfig } from "@/config/home";
 import { siteConfig } from "@/config/site";
 
 const endpoint = siteConfig.forms.newsletter;
 ---
 
-<section id="subscribe" class="shell mt-24 sm:mt-32" aria-labelledby="subscribe-title">
-  <div class="relative isolate overflow-hidden rounded-panel border border-line bg-surface px-6 py-16 text-center sm:px-12 sm:py-24">
-    <h2 id="subscribe-title" class="serif text-section font-normal">
-      {subscribeConfig.title}
-    </h2>
-    <p class="mx-auto mt-4 max-w-xl text-lead text-body">{subscribeConfig.lead}</p>
+<section id="subscribe" class="mt-28 sm:mt-36" aria-labelledby="subscribe-title">
+  <div class="ridge relative" aria-hidden="true">
+    <Image
+      src={mistPhoto}
+      alt=""
+      widths={[640, 960, 1280, 1920, 2600]}
+      sizes="100vw"
+      quality={72}
+      class="ridge-image size-full object-cover"
+    />
+  </div>
+  <div class="night relative bg-canvas">
+    <div class="shell -mt-px pb-24 pt-4 text-center sm:pb-32">
+      <h2
+        id="subscribe-title"
+        class="serif text-[clamp(2.5rem,1.5rem+3.8vw,5rem)] leading-[1.02] font-light tracking-[-0.025em]"
+      >
+        {subscribeConfig.title}
+      </h2>
+      <p class="mx-auto mt-5 max-w-xl text-lead text-balance text-body">{subscribeConfig.lead}</p>
 
-    <form
-      class="mx-auto mt-9 max-w-md"
-      method="post"
-      action={endpoint || undefined}
-      data-demo-form={endpoint ? undefined : ""}
-      data-needs-js={endpoint ? undefined : ""}
-      data-success="Thanks. You're on the list (demo mode: set an endpoint in src/config/site.ts to collect sign-ups)."
-    >
-      <div class="flex flex-col gap-2 rounded-[1.5rem] border border-line-strong bg-surface p-1.5 shadow-[var(--shadow-card)] transition-colors focus-within:border-accent sm:flex-row sm:rounded-full">
-        <label for="subscribe-email" class="sr-only">
-          Email address
-        </label>
-        <input
-          id="subscribe-email"
-          name="email"
-          type="email"
-          required
-          autocomplete="email"
-          placeholder="you@example.com"
-          class="min-h-11 min-w-0 flex-1 rounded-full bg-transparent px-4 text-base outline-none placeholder:text-muted"
-        />
-        <button type="submit" class="btn btn-primary">
-          {subscribeConfig.button}
-        </button>
-      </div>
-      <p class="mt-4 min-h-6 text-sm text-muted" data-form-status role="status">
-        {subscribeConfig.note}
-      </p>
-    </form>
+      <form
+        class="mx-auto mt-10 max-w-md"
+        method="post"
+        action={endpoint || undefined}
+        data-demo-form={endpoint ? undefined : ""}
+        data-needs-js={endpoint ? undefined : ""}
+        data-success="Thanks. You're on the list (demo mode: set an endpoint in src/config/site.ts to collect sign-ups)."
+      >
+        <div class="flex items-center gap-2 rounded-full border border-line-strong bg-surface p-1.5 transition-colors focus-within:border-accent">
+          <label for="subscribe-email" class="sr-only">
+            Email address
+          </label>
+          <input
+            id="subscribe-email"
+            name="email"
+            type="email"
+            required
+            autocomplete="email"
+            placeholder="you@example.com"
+            class="min-h-11 min-w-0 flex-1 rounded-full bg-transparent px-4 text-base outline-none placeholder:text-muted"
+          />
+          <button type="submit" class="btn btn-primary">
+            {subscribeConfig.button}
+          </button>
+        </div>
+        <p class="mt-4 min-h-6 text-sm text-muted" data-form-status role="status">
+          {subscribeConfig.note}
+        </p>
+      </form>
+    </div>
   </div>
 </section>
+
+<style>
+  /* Scoped to the tree line, so it stays in frame at any width. */
+  .ridge {
+    height: clamp(17rem, 36vw, 44rem);
+  }
+
+  .ridge-image {
+    object-position: 50% 58%;
+  }
+
+  .ridge::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom, var(--canvas), transparent 45%),
+      linear-gradient(to top, var(--night), transparent 45%);
+  }
+
+  :global(.dark) .ridge-image {
+    filter: brightness(0.5) saturate(1.35);
+  }
+
+  :global(.dark) .ridge::after {
+    background:
+      linear-gradient(to bottom, var(--canvas) 5%, transparent 85%),
+      linear-gradient(to top, var(--night), transparent 45%);
+  }
+</style>
 
 <script>
   import "@/scripts/forms";

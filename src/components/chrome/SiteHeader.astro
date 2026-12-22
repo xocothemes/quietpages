@@ -15,7 +15,10 @@ const isCurrent = (href: string) => path === href || path.startsWith(href);
 
 <header class="site-header" data-site-header>
   <div class="shell flex h-(--header-h) items-center gap-4">
-    <a href="/" class="serif mr-auto rounded-lg text-[1.5rem] font-medium tracking-[-0.01em]">
+    <a
+      href="/"
+      class="serif mr-auto whitespace-nowrap rounded-lg text-[1.5rem] font-medium tracking-[-0.01em]"
+    >
       {siteConfig.name}
     </a>
 
@@ -87,6 +90,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(href);
     position: sticky;
     top: 0;
     z-index: 50;
+    view-transition-name: site-header;
     transition:
       transform 400ms var(--ease-out-expo),
       background-color 200ms ease,

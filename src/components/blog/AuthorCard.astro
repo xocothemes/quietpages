@@ -1,0 +1,33 @@
+---
+import { Image } from "astro:assets";
+import type { Author } from "@/config/authors";
+import { authorUrl } from "@/lib/posts";
+
+interface Props {
+  author: Author;
+}
+
+const { author } = Astro.props;
+---
+
+<article class="group relative">
+  <div class="media aspect-[4/5]">
+    <Image
+      src={author.avatar}
+      alt=""
+      widths={[320, 480, 800]}
+      sizes="(min-width: 64rem) 24rem, (min-width: 40rem) 30vw, 92vw"
+      quality={80}
+    />
+  </div>
+  <h3 class="serif mt-5 text-title font-medium">
+    <a
+      href={authorUrl(author.slug)}
+      class="card-title after:absolute after:inset-0 after:content-['']"
+    >
+      {author.name}
+    </a>
+  </h3>
+  <p class="mt-1 text-sm text-muted">{author.role}</p>
+  <p class="mt-3 max-w-sm text-[0.9375rem] leading-relaxed text-body">{author.bio}</p>
+</article>

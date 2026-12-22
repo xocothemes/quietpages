@@ -1,12 +1,11 @@
 ---
 import { Image } from "astro:assets";
 import aboutImage from "@/assets/about.jpg";
-import Avatar from "@/components/blog/Avatar.astro";
+import AuthorCard from "@/components/blog/AuthorCard.astro";
 import PageHeader from "@/components/ui/PageHeader.astro";
 import { authors } from "@/config/authors";
 import { siteConfig } from "@/config/site";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { authorUrl } from "@/lib/posts";
 import { withBreadcrumbs } from "@/lib/schema";
 
 const crumbs = [{ label: "Home", href: "/" }, { label: "About" }];
@@ -91,18 +90,10 @@ const principles = [
     <h2 id="team-title" class="serif text-section font-normal">
       Who we are
     </h2>
-    <ul class="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+    <ul class="mt-10 grid gap-x-8 gap-y-14 sm:grid-cols-3">
       {authors.map((author) => (
         <li>
-          <a href={authorUrl(author.slug)} class="group flex items-center gap-4">
-            <Avatar author={author} size={64} />
-            <span>
-              <span class="serif block text-xl">
-                <span class="card-title">{author.name}</span>
-              </span>
-              <span class="mt-0.5 block text-sm text-muted">{author.role}</span>
-            </span>
-          </a>
+          <AuthorCard author={author} />
         </li>
       ))}
     </ul>

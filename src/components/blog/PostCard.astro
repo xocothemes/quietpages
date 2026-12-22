@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import Avatar from "@/components/blog/Avatar.astro";
 import {
   categoryUrl,
+  coverTransition,
   formatDate,
   getAuthor,
   getCategory,
@@ -44,7 +45,7 @@ const searchable = [
   data-search={searchable}
   hidden={hidden}
 >
-  <div class="media aspect-[3/2]">
+  <div class="media aspect-[3/2]" style={coverTransition(post)}>
     <Image
       src={post.thumbnail}
       alt=""

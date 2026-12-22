@@ -34,8 +34,8 @@ export const siteConfig = {
   },
 
   socials: [
-    { label: "X", href: "https://x.com/", icon: "twitter-x" },
-    { label: "Bluesky", href: "https://bsky.app/", icon: "bluesky" },
+    { label: "X", href: "#", icon: "twitter-x" },
+    { label: "Bluesky", href: "#", icon: "bluesky" },
     { label: "GitHub", href: "https://github.com/xocothemes/quietpages", icon: "github" },
   ] satisfies SocialLink[],
 };

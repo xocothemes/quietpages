@@ -36,32 +36,30 @@ The About and Contact pages are written directly in [src/pages/about.astro](./sr
 Contributors live in [src/config/authors.ts](./src/config/authors.ts):
 
 ```ts
-import elenaMarch from "@/assets/authors/elena-march.jpg";
+import helenStroud from "@/assets/authors/helen-stroud.jpg";
 
 export const authors = [
   {
-    slug: "elena-march",
-    name: "Elena March",
+    slug: "helen-stroud",
+    name: "Helen Stroud",
     role: "Editor",
-    bio: "Writer and editor covering design, craft, and slow technology.",
-    longBio: "Elena March writes about the quiet edges of design and technology. ...",
-    avatar: elenaMarch,
-    photoCredit: { name: "Photographer / Pexels", url: "https://www.pexels.com/photo/..." },
+    bio: "Edits the magazine, answers the letters, and keeps a file of lines she had to cut.",
+    longBio: "Helen Stroud edited two small print quarterlies before starting Quiet Pages. ...",
+    avatar: helenStroud,
   },
 ] as const satisfies readonly Author[];
 ```
 
-| Field         | Notes                                                                             |
-| ------------- | --------------------------------------------------------------------------------- |
-| `slug`        | What a post's `author` refers to, and the URL: `/authors/<slug>/`                 |
-| `name`        | Shown in bylines, cards, and the author page                                      |
-| `role`        | Shown under the name in the article byline, the author note, and the author pages |
-| `bio`         | One line, on the Contributors page and in the author page's meta description      |
-| `longBio`     | The standfirst on the author page and the author note at the end of every article |
-| `avatar`      | An imported image; see below                                                      |
-| `photoCredit` | Optional. A record of where the portrait came from; it is not shown on the site   |
+| Field     | Notes                                                                             |
+| --------- | --------------------------------------------------------------------------------- |
+| `slug`    | What a post's `author` refers to, and the URL: `/authors/<slug>/`                 |
+| `name`    | Shown in bylines, cards, and the author page                                      |
+| `role`    | Shown under the name in the article byline, the author note, and the author pages |
+| `bio`     | One line, on the Contributors page and in the author page's meta description      |
+| `longBio` | The standfirst on the author page and the author note at the end of every article |
+| `avatar`  | An imported image; see below                                                      |
 
-Portraits are images in [src/assets/authors](./src/assets/authors), imported at the top of `authors.ts` so Astro can optimize them. Use square photos of at least 256x256 pixels; they are cropped to circles and rendered from 24px to 128px, at 1x and 2x. The author page uses a crop of the portrait as its social image.
+Portraits are images in [src/assets/authors](./src/assets/authors), imported at the top of `authors.ts` so Astro can optimize them. Use 4:5 photos of at least 960 pixels wide with the face in the upper half: the About page shows them whole, and everywhere else they are cropped to a circle around the face, from 24px to 128px, at 1x and 2x. The demo portraits are AI-generated placeholders on a backdrop in the accent color; replace them with photographs of your own contributors.
 
 A post's `author` is validated against the slugs in this file, so a typo or a removed author fails the build instead of publishing a post without a byline. Every author gets a page, even before they have published, and the array order is the order on the Contributors and About pages.
 
@@ -113,7 +111,7 @@ date: 2026-04-30
 updated: 2026-05-02
 category: "engineering"
 tags: ["tools", "minimalism", "web"]
-author: "samuel-okafor"
+author: "anton-weir"
 thumbnail: ./cover.jpg
 thumbnailAlt: "A quiet desk setup with code, a plant, and a cup within reach."
 imageCredit:
@@ -168,7 +166,7 @@ The homepage is assembled in [src/pages/index.astro](./src/pages/index.astro) fr
 
 **Browse by section** is a row of tiles, one per section with a post, each showing the cover of that section's newest post with the section name and post count over it. Below `64rem` the row scrolls sideways. The Sections page lists the same sections with their descriptions, using `SectionIndex.astro`.
 
-**The subscribe panel** sits above the footer on every page except Contact and the 404, and the header's Subscribe button jumps to it. Its copy is `subscribeConfig` in `home.ts`. Pass `subscribe={false}` to `BaseLayout` to hide it on another page.
+**The subscribe panel** repeats the hero photograph's tree line and fades into the footer on every page except Contact and the 404, and the header's Subscribe button jumps to it. Its copy is `subscribeConfig` in `home.ts`. Pass `subscribe={false}` to `BaseLayout` to hide it on another page.
 
 Remove a component from `index.astro` to drop its section.
 
@@ -186,6 +184,8 @@ import heroImage from "@/assets/your-photo.jpg";
 - The `.hero-shade` gradient in the component's style block fades the top of the photo into `--canvas`, which keeps the text readable on narrow screens where the hills climb higher. In dark mode the photo is dimmed and the shade fades from the dark canvas instead. A busier photo needs a longer fade; adjust the gradient stops rather than the text colors.
 
 The header sits transparent at the top of every page and turns solid once the page scrolls. It hides while the reader scrolls down and returns when they scroll up or tab into it. To use a photo hero on another page, pull the section up behind the header with `-mt-(--header-h)` and `pt-(--header-h)`, as `Hero.astro` does.
+
+The subscribe panel uses the same photograph, imported in [src/components/chrome/SubscribePanel.astro](./src/components/chrome/SubscribePanel.astro). It is cropped to the tree line with `object-position` on `.ridge-image`, and its foot fades into `--night`, the footer's color. Change the import there too, and adjust the crop to suit a new photo.
 
 ## Search
 
@@ -285,7 +285,7 @@ import printedPage from "./printed-page.jpg";
 - Use covers at least 1600 pixels wide. The article shows them at 16:9 and cards at 3:2, cropped from the center.
 - Each place requests its own sizes, from 320 to 1600 pixels wide. The article's lead image loads eagerly with high priority; card images load lazily.
 - Cards show the cover with empty alt text, since the headline beside it carries the meaning. `thumbnailAlt` is used on the article page.
-- Every post's social card is a 1200x630 crop of its cover, generated at build time in [src/layouts/BaseLayout.astro](./src/layouts/BaseLayout.astro). Author pages use the portrait. Every other page uses `siteConfig.socialImage`, `/og-image.png`, a 1200x630 image in `public/`.
+- Every post's social card is a 1200x630 crop of its cover, generated at build time in [src/layouts/BaseLayout.astro](./src/layouts/BaseLayout.astro). Every other page uses `siteConfig.socialImage`, `/og-image.png`, a 1200x630 image in `public/`.
 
 ## Icons
 
@@ -360,6 +360,8 @@ Colors, shadows, the header height, the gutter, and the page width are CSS custo
 }
 ```
 
+The `night` class re-scopes every color token to the dark palette for one part of a page, in both modes. The subscribe panel and the footer use it, on the `--night` ground.
+
 The palette is drawn from the hero photograph: the mist is `--canvas`, the pine shadows are `--ink`, and the tree line is `--accent`. To rebrand, change `--accent` and `--accent-soft` in both blocks. The accent marks links, focus rings, the reading progress bar, and hover states. Primary buttons use `--inverse` and `--on-inverse`, not the accent. Update the color in [public/favicon.svg](./public/favicon.svg) to match, and the two `theme-color` tags in `BaseLayout.astro`, which follow `--canvas`.
 
 The tokens are also Tailwind colors, so `bg-canvas`, `bg-surface`, `bg-sunken`, `border-line`, `text-ink`, `text-body`, `text-muted`, and `text-accent` work in markup. The type scale (`text-display`, `text-headline`, `text-section`, `text-title`, `text-lead`) and the radii (`rounded-card`, `rounded-panel`) are defined in the `@theme` block of the same file.
@@ -387,6 +389,8 @@ Dark mode is the `dark` class on `<html>`. Use the `dark:` variant in markup, or
 ## Motion
 
 Page headers rise in on load: add `rise` to an element to opt it in, and `style="--rise-order: 2"` to stagger it. Cards zoom their image slightly on hover, and the search palette fades in. All of it is CSS, and all of it stops when the reader prefers reduced motion.
+
+In browsers with cross-document view transitions, pages cross-fade and a post's cover carries over from its card to the article. The cover's name comes from `coverTransition` in [src/lib/posts.ts](./src/lib/posts.ts) and must be unique on a page. Remove the `@view-transition` rule in `global.css` to turn it off.
 
 ## SEO and Structured Data
 

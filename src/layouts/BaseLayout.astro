@@ -164,7 +164,7 @@ const schema = structuredData ?? websiteSchema();
       <slot />
     </main>
     {subscribe && <SubscribePanel />}
-    <SiteFooter />
+    <SiteFooter joined={subscribe} />
     <SearchDialog />
   </body>
 </html>

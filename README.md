@@ -23,11 +23,11 @@ Quiet Pages is a free Astro theme for independent magazines, personal journals, 
 - Syntax highlighting with light and dark themes and a copy button on every code block
 - Sections, Tags, and Contributors index pages, plus a page for every section, tag, and author
 - Author pages with a portrait, role, bio, and everything they have published
-- A subscribe panel above the footer, and newsletter and contact forms that run in demo mode until you add an endpoint
+- A subscribe panel set in the hero's forest that fades into a dark footer, and newsletter and contact forms that run in demo mode until you add an endpoint
 - About, Contact, and a designed 404 page
 - Light and dark modes that follow the system until a reader picks one, applied before first paint
 - A header that hides while you scroll down and returns solid on the way up, a mobile menu, a reading progress bar, and a skip link
-- Entrance motion in CSS only, switched off for reduced-motion users
+- Covers that carry over from a card to its article, and entrance motion in CSS only, switched off for reduced-motion users
 - Responsive, optimized images through Astro's image pipeline, with social cards cropped from each post's cover
 - RSS, sitemap, `robots.txt`, canonical URLs, Open Graph and Twitter/X cards, and JSON-LD for the site, posts, collections, profiles, and breadcrumbs
 - Self-hosted Newsreader, Geist, and Geist Mono, a local Lucide icon set, and design tokens in one stylesheet
@@ -82,7 +82,7 @@ Set `siteConfig.siteUrl` in [src/config/site.ts](./src/config/site.ts) before bu
 
 Posts live in [src/content/blog](./src/content/blog), one folder per post holding an `index.mdx` and its cover image, validated by the schema in [src/content.config.ts](./src/content.config.ts). The folder name is the post's URL slug, and its `category`, `tags`, and `author` must match entries in [src/config/taxonomy.ts](./src/config/taxonomy.ts) and [src/config/authors.ts](./src/config/authors.ts).
 
-The bundled posts and contributors are fictional demo content. The author portraits are Pexels stock photos unrelated to the names they illustrate, and the cover images come from Unsplash, credited in each post's frontmatter. Replace them, and the homepage photograph, with your own writing, people, and photographs before launch.
+The bundled posts and contributors are fictional demo content. The author portraits are AI-generated placeholders of people who do not exist, and the cover images come from Unsplash, credited in each post's frontmatter. Replace them, and the homepage photograph, with your own writing, people, and photographs before launch.
 
 ## Support
 
@@ -98,4 +98,5 @@ MIT — free for personal and commercial projects. See [LICENSE](./LICENSE), whi
 - [Geist and Geist Mono](https://github.com/vercel/geist-font) by Vercel, under the SIL Open Font License
 - [Lucide](https://lucide.dev/), under the ISC License
 - [Bootstrap Icons](https://icons.getbootstrap.com/), under the MIT License
-- Photography from [Unsplash](https://unsplash.com/) and [Pexels](https://www.pexels.com/)
+- Photography from [Unsplash](https://unsplash.com/)
+- Contributor portraits generated with AI for this theme

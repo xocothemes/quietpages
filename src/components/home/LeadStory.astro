@@ -4,6 +4,7 @@ import Avatar from "@/components/blog/Avatar.astro";
 import Icon from "@/components/ui/Icon.astro";
 import {
   categoryUrl,
+  coverTransition,
   formatDate,
   getAuthor,
   getCategory,
@@ -23,7 +24,7 @@ const category = getCategory(post.category);
 
 <section class="shell mt-20 sm:mt-28" aria-label="Lead essay">
   <article class="group relative grid items-center gap-8 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
-    <div class="media aspect-[4/3] shadow-[var(--shadow-card)]">
+    <div class="media aspect-[4/3] shadow-[var(--shadow-card)]" style={coverTransition(post)}>
       <Image
         src={post.thumbnail}
         alt=""

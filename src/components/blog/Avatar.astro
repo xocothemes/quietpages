@@ -16,9 +16,9 @@ const { author, size = 28, class: className } = Astro.props;
   src={author.avatar}
   alt=""
   width={size}
-  height={size}
+  height={Math.round((size * author.avatar.height) / author.avatar.width)}
   densities={[1, 2]}
   quality={80}
-  class:list={["shrink-0 rounded-full bg-sunken object-cover", className]}
+  class:list={["shrink-0 rounded-full bg-sunken object-cover object-[50%_15%]", className]}
   style={`width:${size}px;height:${size}px`}
 />

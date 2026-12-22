@@ -4,6 +4,12 @@ import { footerLinks, siteConfig } from "@/config/site";
 import { categories } from "@/config/taxonomy";
 import { categoryUrl, getPosts } from "@/lib/posts";
 
+interface Props {
+  /** Sits straight under the subscribe panel, which shares its ground. */
+  joined?: boolean;
+}
+
+const { joined = false } = Astro.props;
 const year = new Date().getFullYear();
 const posts = await getPosts();
 const sections = categories.filter((category) =>
@@ -11,65 +17,67 @@ const sections = categories.filter((category) =>
 );
 ---
 
-<footer class="mt-24 border-t border-line sm:mt-32">
-  <div class="shell grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr]">
-    <div class="max-w-sm">
-      <a href="/" class="serif rounded-lg text-[1.5rem] font-medium tracking-[-0.01em]">
-        {siteConfig.name}
-      </a>
-      <p class="mt-4 text-[0.9375rem] leading-relaxed text-muted">{siteConfig.description}</p>
-      <ul class="mt-6 flex items-center gap-1">
-        {siteConfig.socials.map((social) => (
+<footer class:list={["night bg-canvas", !joined && "mt-24 sm:mt-32"]}>
+  <div class="shell">
+    <div class:list={["footer-grid gap-12 pb-20 pt-16", joined && "border-t border-line"]}>
+      <div class="max-w-sm">
+        <a href="/" class="serif text-[2rem] leading-none tracking-[-0.02em]">
+          {siteConfig.name}
+        </a>
+        <p class="mt-5 text-[0.9375rem] leading-relaxed text-muted">{siteConfig.description}</p>
+        <ul class="-ml-2.5 mt-6 flex items-center gap-1">
+          {siteConfig.socials.map((social) => (
+            <li>
+              <a
+                href={social.href}
+                class="icon-btn"
+                aria-label={`${siteConfig.name} on ${social.label}`}
+              >
+                <Icon name={`social-${social.icon}`} class="size-[1.05rem]" />
+              </a>
+            </li>
+          ))}
           <li>
-            <a
-              href={social.href}
-              class="icon-btn"
-              aria-label={`${siteConfig.name} on ${social.label}`}
-            >
-              <Icon name={`social-${social.icon}`} class="size-[1.05rem]" />
+            <a href={`mailto:${siteConfig.email}`} class="icon-btn" aria-label="Email the editors">
+              <Icon name="mail" class="size-[1.05rem]" />
             </a>
           </li>
-        ))}
-        <li>
-          <a href={`mailto:${siteConfig.email}`} class="icon-btn" aria-label="Email the editors">
-            <Icon name="mail" class="size-[1.05rem]" />
-          </a>
-        </li>
-      </ul>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <nav aria-labelledby="footer-magazine">
+          <h2 id="footer-magazine" class="text-sm text-muted">
+            The magazine
+          </h2>
+          <ul class="mt-4 space-y-2">
+            {footerLinks.map((link) => (
+              <li>
+                <a href={link.href} class="footer-link">
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <nav aria-labelledby="footer-sections">
+          <h2 id="footer-sections" class="text-sm text-muted">
+            Sections
+          </h2>
+          <ul class="mt-4 space-y-2">
+            {sections.map((category) => (
+              <li>
+                <a href={categoryUrl(category.slug)} class="footer-link">
+                  {category.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
     </div>
 
-    <nav aria-labelledby="footer-sections">
-      <h2 id="footer-sections" class="text-sm font-medium">
-        Sections
-      </h2>
-      <ul class="mt-4 space-y-2.5">
-        {sections.map((category) => (
-          <li>
-            <a href={categoryUrl(category.slug)} class="footer-link">
-              {category.name}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-
-    <nav aria-labelledby="footer-magazine">
-      <h2 id="footer-magazine" class="text-sm font-medium">
-        The magazine
-      </h2>
-      <ul class="mt-4 space-y-2.5">
-        {footerLinks.map((link) => (
-          <li>
-            <a href={link.href} class="footer-link">
-              {link.label}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  </div>
-
-  <div class="shell">
     <div class="flex flex-col gap-2 border-t border-line py-7 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
       <p>
         &copy; {year} {siteConfig.name}. Independent and reader-supported.
@@ -80,13 +88,38 @@ const sections = categories.filter((category) =>
 </footer>
 
 <style>
+  .footer-grid {
+    display: grid;
+  }
+
+  .footer-links {
+    columns: 2;
+    column-gap: 2rem;
+  }
+
+  .footer-links nav {
+    break-inside: avoid;
+  }
+
+  @media (min-width: 56rem) {
+    .footer-grid {
+      grid-template-columns: 1.2fr 1fr;
+    }
+  }
+
   .footer-link {
-    font-size: 0.9375rem;
-    color: var(--muted);
-    transition: color 200ms ease;
+    font-family: var(--font-serif);
+    font-size: 1.1875rem;
+    line-height: 1.4;
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    transition: text-decoration-color 200ms ease;
   }
 
   .footer-link:hover {
-    color: var(--ink);
+    text-decoration-color: currentColor;
   }
 </style>

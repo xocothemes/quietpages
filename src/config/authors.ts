@@ -1,7 +1,7 @@
 import type { ImageMetadata } from "astro";
-import elenaMarch from "@/assets/authors/elena-march.jpg";
-import miraIwasaki from "@/assets/authors/mira-iwasaki.jpg";
-import samuelOkafor from "@/assets/authors/samuel-okafor.jpg";
+import antonWeir from "@/assets/authors/anton-weir.jpg";
+import helenStroud from "@/assets/authors/helen-stroud.jpg";
+import naomiArai from "@/assets/authors/naomi-arai.jpg";
 
 export interface Author {
   /** What a post's `author` field refers to, and the URL: `/authors/<slug>/`. */
@@ -13,49 +13,34 @@ export interface Author {
   /** The standfirst on the author's page. */
   longBio: string;
   avatar: ImageMetadata;
-  photoCredit?: { name: string; url: string };
 }
 
 export const authors = [
   {
-    slug: "elena-march",
-    name: "Elena March",
+    slug: "helen-stroud",
+    name: "Helen Stroud",
     role: "Editor",
-    bio: "Writer and editor covering design, craft, and slow technology.",
+    bio: "Edits the magazine, answers the letters, and keeps a file of lines she had to cut.",
     longBio:
-      "Elena March writes about the quiet edges of design and technology. Previously an editor at two small magazines, she now publishes essays and field notes from a desk overlooking the harbour.",
-    avatar: elenaMarch,
-    photoCredit: {
-      name: "Augusto Carneiro Junior / Pexels",
-      url: "https://www.pexels.com/photo/30479371/",
-    },
+      "Helen Stroud edited two small print quarterlies before starting Quiet Pages. She writes about writing, reads every submission aloud, and answers the letters herself, eventually.",
+    avatar: helenStroud,
   },
   {
-    slug: "samuel-okafor",
-    name: "Samuel Okafor",
+    slug: "anton-weir",
+    name: "Anton Weir",
     role: "Contributing writer",
-    bio: "Software engineer with a soft spot for typography and the open web.",
+    bio: "Builds software for writers and has strong feelings about line length.",
     longBio:
-      "Samuel builds tools for writers and reads more than he ships. He believes the best interfaces are the ones you don't notice.",
-    avatar: samuelOkafor,
-    photoCredit: {
-      name: "Vincent Santamaria / Pexels",
-      url: "https://www.pexels.com/photo/37148308/",
-    },
+      "Anton Weir makes writing tools with a team of four. He covers typography, interfaces, and the parts of software nobody notices until they break.",
+    avatar: antonWeir,
   },
   {
-    slug: "mira-iwasaki",
-    name: "Mira Iwasaki",
+    slug: "naomi-arai",
+    name: "Naomi Arai",
     role: "Contributing photographer",
-    bio: "Photographer and essayist based between Kyoto and Lisbon.",
+    bio: "Photographs coasts, workshops, and weather, usually very early in the morning.",
     longBio:
-      "Mira's work sits at the intersection of place, memory, and the everyday object. Her essays have appeared in a number of small but loved publications.",
-    avatar: miraIwasaki,
-    photoCredit: {
-      name: "Tran Nhu Tuan / Pexels",
-      url: "https://www.pexels.com/photo/29995646/",
-    },
+      "Naomi Arai photographs working harbours and the people who mend things. She keeps a notebook on every trip, and most of her essays begin there.",
+    avatar: naomiArai,
   },
 ] as const satisfies readonly Author[];
-
-export type AuthorSlug = (typeof authors)[number]["slug"];

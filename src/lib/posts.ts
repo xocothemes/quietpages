@@ -46,6 +46,10 @@ export const categoryUrl = (slug: string) => `/categories/${slug}/`;
 export const tagUrl = (slug: string) => `/tags/${slug}/`;
 export const authorUrl = (slug: string) => `/authors/${slug}/`;
 
+/** Names a cover, so it carries over from a card to its article in browsers with view transitions. */
+export const coverTransition = (post: Pick<Post, "slug">) =>
+  `view-transition-name:cover-${post.slug.replace(/[^\w-]/g, "-")};view-transition-class:cover`;
+
 /** The newest post flagged `featured`, or the newest post. */
 export const getLeadPost = async () => {
   const posts = await getPosts();

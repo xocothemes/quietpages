@@ -2,6 +2,20 @@
 
 All notable changes to Quiet Pages are documented here.
 
+## 3.1.0 - 2026-12-22
+
+- Redesigned the subscribe panel as a forest scene that fades into the footer.
+- Redesigned the footer on a dark ground with serif links and two link columns on small screens.
+- Added a `night` class that applies the dark palette to part of a page.
+- A post's cover carries over from its card to the article with a view transition.
+- The About page shows contributors as large portrait cards.
+- Replaced the demo contributors and their portraits.
+- Author pages use the site's social image.
+- The logo stays on one line on tablets.
+- Removed unused types and the `photoCredit` author field.
+- X and Bluesky demo links point to `#`.
+- Updated the preview and social images.
+
 ## 3.0.2 - 2026-12-11
 
 - Updated Astro to 7.5.0 and other dependencies.
