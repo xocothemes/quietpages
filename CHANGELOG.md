@@ -2,6 +2,10 @@
 
 All notable changes to Quiet Pages are documented here.
 
+## Unreleased
+
+- The home page section filters are separate pills on small screens.
+
 ## 3.1.0 - 2026-12-22
 
 - Redesigned the subscribe panel as a forest scene that fades into the footer.
